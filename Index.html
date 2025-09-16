@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OtakuSpark — Anime Reviews & Picks</title>
+  <meta name="description" content="Anime reviews, recommendations, upcoming releases and community." />
+  <style>
+    :root{
+      --bg:#0f1720;
+      --card:#0b1320;
+      --muted:#9aa7bf;
+      --accent:#ff6b6b;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --max-width:1100px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent 6%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(59,130,246,0.03), transparent 8%),
+                  var(--bg);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:16px;
+      padding:20px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:54px;
+      height:54px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#ff9a6b);
+      box-shadow: 0 6px 20px rgba(255,107,107,0.12), inset 0 -6px 14px rgba(255,255,255,0.06);
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:#0f1720;
+      font-size:20px;
+    }
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    nav{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .navbtn{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .navbtn.active, .navbtn:hover{
+      color:white;
+      background:var(--glass);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+    }
+
+    /* Left column - pages */
+    .pages{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:18px;
+      border-radius:12px;
+      min-height:480px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    section.page{
+      display:none;
+    }
+    section.page.active{
+      display:block;
+      animation:fadeIn .28s ease;
+    }
+    @keyframes fadeIn{from{opacity:.0;transform:translateY(6px)} to{opacity:1;transform:none}}
+
+    .hero{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .hero .art{
+      width:120px;
+      height:90px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      display:grid;
+      place-items:center;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      padding:8px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:12px;
+      border-radius:12px;
+      margin-bottom:12px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+    .small{font-size:13px;color:var(--muted)}
+    .review{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(0deg, rgba(255,255,255,0.01), transparent);
+      margin-bottom:10px;
+    }
+    .avatar{
+      width:56px;height:56px;border-radius:8px;background:var(--glass);display:grid;place-items:center;color:var(--muted);
+      font-weight:700;font-size:18px;
+    }
+    .meta{font-size:13px;color:var(--muted)}
+    .rating{font-weight:700;color:var(--accent)}
+
+    /* Right sidebar */
+    aside{
+      position:relative;
+      min-height:300px;
+    }
+    .search{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+    input[type="search"]{
+      flex:1;padding:10px;border-radius:10px;border:0;background:var(--card);color:inherit;
+      outline: none;font-size:14px;
+    }
+    button.primary{
+      background:linear-gradient(180deg,var(--accent), #ff9a6b);
+      border:0;padding:10px 12px;border-radius:10px;color:#071023;font-weight:700;cursor:pointer;
+    }
+
+    .upcoming-list{display:flex;flex-direction:column;gap:8px}
+    .upcoming-item{padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);font-size:14px}
+
+    footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      main{grid-template-columns: 1fr; }
+      aside{order:2}
+    }
+
+    /* tiny community box */
+    .comment{font-size:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:10px;border-radius:10px;margin-bottom:8px}
+    .pill{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;color:var(--muted);font-weight:600;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">OS</div>
+        <div>
+          <h1>OtakuSpark</h1>
+          <p class="lead">Anime reviews, top picks, and upcoming releases</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main Navigation">
+        <button class="navbtn active" data-target="home">Home</button>
+        <button class="navbtn" data-target="reviews">Reviews</button>
+        <button class="navbtn" data-target="top">Top Picks</button>
+        <button class="navbtn" data-target="upcoming">Upcoming</button>
+        <button class="navbtn" data-target="community">Community</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pages" id="pages">
+
+        <!-- HOME -->
+        <section id="home" class="page active" aria-labelledby="home-title">
+          <div class="hero card" role="region">
+            <div class="art">Featured Art<br><small class="small">(placeholder)</small></div>
+            <div>
+              <h2 id="home-title">Welcome to OtakuSpark</h2>
+              <p class="small">Discover honest reviews, curated lists, and upcoming anime you shouldn't miss. New posts weekly.</p>
+            </div>
+          </div>
+
+          <div class="card" role="article" aria-labelledby="featured-title">
+            <h3 id="featured-title">Latest Review — "Starfall Chronicle"</h3>
+            <p class="small">A thoughtful look at storytelling, pacing, and characters. <strong class="rating">8.5/10</strong></p>
+            <div style="margin-top:10px">
+              <p class="small">Quick summary: A visually stunning fantasy with strong world-building. Some episodes lag in pacing but character arcs are satisfying.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Recent Posts</h3>
+            <div class="review" tabindex="0">
+              <div class="avatar">YC</div>
+              <div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <strong>Yume Chronicles</strong>
+                  <span class="pill">Review</span>
+                </div>
+                <div class="meta">Posted 3 days ago — <span class="rating">9/10</span></div>
+                <p class="small" style="margin-top:8px">A touching slice-of-life with heart — cozy and memorable.</p>
+              </div>
+            </div>
+
+            <div class="review" tabindex="0">
+              <div class="avatar">MV</div>
+              <div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <strong>Mech Valor</strong>
+                  <span class="pill">First Impression</span>
+                </div>
+                <div class="meta">Posted 1 week ago — <span class="rating">7.8/10</span></div>
+                <p class="small" style="margin-top:8px">Great action and design; plot is clichéd but fun.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section id="reviews" class="page" aria-labelledby="reviews-title">
+          <h2 id="reviews-title">Reviews</h2>
+          <p class="small">Long-form reviews and episode-by-episode thoughts.</p>
+
+          <article class="card" aria-labelledby="r1-title">
+            <h3 id="r1-title">Starfall Chronicle — Full Review</h3>
+            <p class="small">Score: <strong class="rating">8.5/10</strong></p>
+            <p class="small">[Excerpt] The animation elevates the quieter moments. The antagonist's motives are revealed slowly, which works for most episodes.</p>
+            <details style="margin-top:8px">
+              <summary>Read more</summary>
+              <p class="small">Full review content goes here... (expandable content)</p>
+            </details>
+          </article>
+
+          <article class="card" aria-labelledby="r2-title">
+            <h3 id="r2-title">Yume Chronicles — Why it feels like home</h3>
+            <p class="small">Score: <strong class="rating">9/10</strong></p>
+            <p class="small">Cozy aesthetics, quiet growth arcs, and music that lingers.</p>
+          </article>
+        </section>
+
+        <!-- TOP PICKS -->
+        <section id="top" class="page" aria-labelledby="top-title">
+          <h2 id="top-title">Top Picks</h2>
+          <p class="small">Curated lists to help you pick your next watch.</p>
+
+          <div class="card">
+            <h4>Top 10 Romance Anime</h4>
+            <ol class="small" style="margin-top:8px;padding-left:18px">
+              <li>Bloom & Sky</li>
+              <li>Letters from Kyoto</li>
+              <li>Yume Chronicles</li>
+              <li>...and more</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h4>Best for Beginners</h4>
+            <ul class="small" style="margin-top:8px;padding-left:18px">
+              <li>Starfall Chronicle</li>
+              <li>Mech Valor</li>
+              <li>Slice of Seasons</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- UPCOMING -->
+        <section id="upcoming" class="page" aria-labelledby="upcoming-title">
+          <h2 id="upcoming-title">Upcoming Releases</h2>
+          <p class="small">Watch these release calendars and save the dates.</p>
+
+          <div class="card upcoming-list" role="list">
+            <div class="upcoming-item" role="listitem">
+              <strong>Neon Samurai</strong> — Premieres: 2025-11-02
+              <div class="small">A cyberpunk samurai series from Studio Nova.</div>
+            </div>
+            <div class="upcoming-item" role="listitem">
+              <strong>Harvest Moon Diaries</strong> — Premieres: 2026-01-18
+              <div class="small">Cozy drama set in rural Japan.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMMUNITY -->
+        <section id="community" class="page" aria-labelledby="community-title">
+          <h2 id="community-title">Community</h2>
+          <p class="small">Short discussion board (simple mock-up).</p>
+
+          <div class="card">
+            <div class="comment"><strong>Kira:</strong> Who's watching Mech Valor this week?</div>
+            <div class="comment"><strong>Arin:</strong> Yume Chronicles made me cry in ep 7 😭</div>
+
+            <form id="postForm" style="margin-top:10px" onsubmit="event.preventDefault(); postComment();">
+              <label for="name" class="small">Name</label>
+              <input id="name" name="name" type="text" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:0;background:var(--card);color:inherit">
+              <label for="msg" class="small" style="margin-top:8px;display:block">Message</label>
+              <textarea id="msg" name="msg" rows="3" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:0;background:var(--card);color:inherit"></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="primary" type="submit">Post</button>
+                <button type="reset" style="background:transparent;border:0;color:var(--muted);padding:10px 12px;border-radius:8px;cursor:pointer">Reset</button>
+              </div>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside aria-label="Sidebar">
+        <div class="card">
+          <div class="search" role="search">
+            <input id="search" type="search" placeholder="Search reviews, titles..." aria-label="Search site">
+            <button class="primary" onclick="doSearch()">Search</button>
+          </div>
+
+          <div style="margin-top:8px">
+            <h4 style="margin:0 0 8px 0">Trending Tags</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span class="pill">slice-of-life</span>
+              <span class="pill">mecha</span>
+              <span class="pill">fantasy</span>
+              <span class="pill">romance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px 0">Upcoming This Month</h4>
+          <div class="upcoming-list">
+            <div class="upcoming-item"><strong>Starfall Chronicle S2</strong> — 2025-09-12</div>
+            <div class="upcoming-item"><strong>Mini Tales</strong> — 2025-09-30</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px 0">About</h4>
+          <p class="small">OtakuSpark is a student project site for sharing short reviews and recommendations. Built for a web project assignment.</p>
+        </div>
+
+        <footer>
+          <div>&copy; <span id="year"></span> OtakuSpark</div>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Simple page navigation
+    const navBtns = document.querySelectorAll('.navbtn');
+    const pages = document.querySelectorAll('.page');
+    navBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        navBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        pages.forEach(p=>{
+          if (p.id === target) p.classList.add('active');
+          else p.classList.remove('active');
+        });
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mock search (high-level)
+    function doSearch(){
+      const q = document.getElementById('search').value.trim();
+      if(!q){ alert('Type something to search.'); return; }
+      // For a small static mock, if term appears in any visible text we jump to reviews/top/upcoming
+      const lower = q.toLowerCase();
+      if(lower.includes('review') || lower.includes('starfall') || lower.includes('yume')) {
+        document.querySelector('[data-target="reviews"]').click();
+      } else if(lower.includes('top') || lower.includes('best') || lower.includes('recommend')){
+        document.querySelector('[data-target="top"]').click();
+      } else {
+        document.querySelector('[data-target="upcoming"]').click();
+      }
+      alert('Search simulated: "'+q+'". (This is a static demo.)');
+    }
+
+    // Post a community comment (client-side only)
+    function postComment(){
+      const name = document.getElementById('name').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      if(!name || !msg) return;
+      const card = document.createElement('div');
+      card.className = 'comment';
+      card.innerHTML = '<strong>' + escapeHtml(name) + ':</strong> ' + escapeHtml(msg);
+      // Insert at top of community card
+      const community = document.querySelector('#community .card');
+      community.insertBefore(card, community.querySelector('form'));
+      document.getElementById('postForm').reset();
+    }
+    function escapeHtml(s){
+      return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+  </script>
+</body>
+</html>
